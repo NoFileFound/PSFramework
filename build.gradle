@@ -21,23 +21,23 @@ dependencies {
     api('com.fasterxml.jackson.core:jackson-databind:2.22.3')
 
     // Refactor
-    implementation('io.github.classgraph:classgraph:4.8.179')
+    api('io.github.classgraph:classgraph:4.8.179')
 
     // Logging
     api('org.fusesource.jansi:jansi:2.4.0')
     api('ch.qos.logback:logback-classic:1.6.3')
     api('org.slf4j:jul-to-slf4j:2.0.17')
-    implementation('org.jline:jline:3.30.6')
+    api('org.jline:jline:3.30.6')
 
     // Database
-    implementation('dev.morphia.morphia:morphia-core:2.4.14')
-    implementation('com.mysql:mysql-connector-j:9.4.0')
+    api('dev.morphia.morphia:morphia-core:2.4.14')
+    api('com.mysql:mysql-connector-j:9.4.0')
 
     // GeoIP
-    implementation('com.maxmind.geoip2:geoip2:4.2.1')
+    api('com.maxmind.geoip2:geoip2:4.2.1')
 
     // SMTP
-    implementation('org.eclipse.angus:jakarta.mail:2.0.5')
+    api('org.eclipse.angus:jakarta.mail:2.0.5')
 }
 
 tasks.withType(JavaCompile).configureEach {
