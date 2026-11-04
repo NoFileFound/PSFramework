@@ -2,6 +2,7 @@ package org.psframework.utils;
 
 // Imports
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.ByteArrayInputStream;
@@ -69,6 +70,17 @@ public final class PSJson {
      */
     public static <T> T readFile(String filePath, Class<T> type) throws IOException {
         return MAPPER.readValue(new File(filePath), type);
+    }
+
+    /**
+     * Reads JSON data from the given file and deserializes it into a class.
+     *
+     * @param file The file containing JSON data.
+     * @param type  The target class to deserialize the JSON into.
+     * @throws IOException if the input cannot be read or the JSON is invalid.
+     */
+    public static <T> T readFile(File file, TypeReference<T> type) throws IOException {
+        return MAPPER.readValue(file, type);
     }
 
     /**

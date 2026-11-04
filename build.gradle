@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'org.psframework'
-version = '1.0.0'
+version = '1.0.2'
 description = 'My private server framework.'
 
 repositories {
@@ -27,6 +27,7 @@ dependencies {
     api('org.fusesource.jansi:jansi:2.4.0')
     api('ch.qos.logback:logback-classic:1.6.3')
     api('org.slf4j:jul-to-slf4j:2.0.17')
+    implementation('org.jline:jline:3.30.6')
 
     // Database
     implementation('dev.morphia.morphia:morphia-core:2.4.14')
@@ -34,6 +35,9 @@ dependencies {
 
     // GeoIP
     implementation('com.maxmind.geoip2:geoip2:4.2.1')
+
+    // SMTP
+    implementation('org.eclipse.angus:jakarta.mail:2.0.5')
 }
 
 tasks.withType(JavaCompile).configureEach {
