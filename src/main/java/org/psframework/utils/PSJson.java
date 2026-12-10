@@ -95,4 +95,14 @@ public final class PSJson {
             throw new RuntimeException(e);
         }
     }
+
+    /**
+     * Saves the object to the json file.
+     * @param object The object to save.
+     * @param file The file.
+     * @throws IOException If there is exception.
+     */
+    public static void saveJsonFile(Object object, File file) throws IOException {
+        MAPPER.writerWithDefaultPrettyPrinter().writeValue(file, object);
+    }
 }
